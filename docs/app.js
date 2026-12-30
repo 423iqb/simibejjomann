@@ -16,9 +16,9 @@ const roundName = n => n === 2 ? '결승' : n === 4 ? '준결승' : `${n}강`;
 function cite(x) {
   const t = String(x.by || '').trim(); if (!t) return '';
   const u = (t.match(/(?:https?:\/\/)?(?:[\w-]+\.)+[a-z]{2,}\/\S*/i) || [])[0];
-  if (!u) return `출처: ${esc(t)}`;
+  if (!u) return esc(t);
   const bare = u.replace(/^https?:\/\/(?:www\.)?/i, ''), id = (bare.match(/^(?:mobile\.)?(?:x|twitter)\.com\/(?!i\/)(\w+)/i) || [])[1];
-  return `출처: <a target="_blank" rel="noopener" href="${esc(/^https?:/i.test(u) ? u : 'https://' + u)}">${esc(t.replace(u, '').trim() || (id ? '@' + id : bare.split('/')[0]))}</a>`;
+  return `<a target="_blank" rel="noopener" href="${esc(/^https?:/i.test(u) ? u : 'https://' + u)}">${esc(t.replace(u, '').trim() || (id ? '@' + id : bare.split('/')[0]))}</a>`;
 }
 // ---------- 재생 ----------
 let cups = [];
