@@ -1,9 +1,16 @@
 rules_version = '2';
-// 누구나 제보를 새로 넣을 수만 있음. 보기와 지우기는 아래 계정만 됨
+// 누구나 제보와 문의를 새로 넣을 수만 있음. 보기와 지우기는 아래 계정만 됨
 service cloud.firestore {
   match /databases/{db}/documents {
     function owner() { return request.auth != null && request.auth.token.email_verified == true && request.auth.token.email in ['OWNER_EMAIL']; }
     function text(k, n) { return request.resource.data[k] is string && request.resource.data[k].size() <= n; }
+    match /asks/{id} { // 문의
+      allow read, delete: if owner();
+      allow create: if request.resource.data.keys().hasOnly(['text', 'from', 'reply', 'at'])
+        && request.resource.data.keys().hasAll(['text', 'from', 'reply', 'at'])
+        && text('text', 1000) && request.resource.data.text.size() > 0 && text('from', 40) && text('reply', 100)
+        && request.resource.data.at == request.time;
+    }
     match /reports/{id} {
       allow read, delete: if owner();
       allow create: if request.resource.data.keys().hasOnly(['title', 'from', 'link', 'file', 'type', 'size', 'parts', 'at'])

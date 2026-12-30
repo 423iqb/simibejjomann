@@ -39,3 +39,7 @@ li a:not(.btn){color:inherit;text-underline-offset:3px}
 .view img{background:var(--up)}
 .admin{display:grid;place-items:center;min-height:44px;margin:-9px -12px -9px 0;padding:0 12px;color:var(--soft);font-size:14px;text-decoration:none}
 .admin:hover{color:var(--ink)}
+textarea{display:block;width:100%;padding:12px;border:1px solid #d9d9d9;border-radius:8px;background:#fff;color:inherit;font:inherit;font-size:16px;resize:vertical}
+textarea:focus{border-color:var(--ink);outline:0}
+.text{white-space:pre-wrap}
+.hint:empty{display:none}

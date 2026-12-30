@@ -4,17 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>제보 확인</title>
+<title>관리자</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="wide">
-  <div class="top"><h1>제보 확인</h1><button class="quiet" id="out" hidden>로그아웃</button></div>
+  <div class="top"><h1>관리자</h1><button class="quiet" id="out" hidden>로그아웃</button></div>
   <p class="hint" id="note" role="status">불러오는 중</p>
   <div class="row"><button class="main" id="in" hidden>Google로 로그인</button></div>
-  <ul></ul>
+  <div class="row tabs" hidden><button data-tab="reports"></button><button data-tab="asks"></button></div>
+  <ul id="reports"></ul>
+  <ul id="asks" hidden></ul>
 </main>
 <script type="module" src="check.js"></script>
 </body>

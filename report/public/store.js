@@ -13,6 +13,10 @@ export const store = {
   async signOut() { await login(); await A.signOut(auth); },
   async list() { const s = await F.getDocs(F.query(F.collection(db, 'reports'), F.orderBy('at', 'desc'), F.limit(200))); return s.docs.map(d => ({ ...d.data(), id: d.id, at: d.data().at.toMillis() })); },
   async get(id, n) { const s = await F.getDoc(F.doc(parts(id), String(n))); return s.exists() ? s.data().d.toUint8Array() : null; },
+  // 문의
+  ask: r => F.addDoc(F.collection(db, 'asks'), { ...r, at: F.serverTimestamp() }),
+  async asks() { const s = await F.getDocs(F.query(F.collection(db, 'asks'), F.orderBy('at', 'desc'), F.limit(200))); return s.docs.map(d => ({ ...d.data(), id: d.id, at: d.data().at.toMillis() })); },
+  removeAsk: r => F.deleteDoc(F.doc(db, 'asks', r.id)),
   async remove(r) { // 조각부터 지워야 자리가 빔
     await Promise.all(Array.from({ length: r.parts }, (_, n) => F.deleteDoc(F.doc(parts(r.id), String(n)))));
     await F.deleteDoc(F.doc(db, 'reports', r.id));
