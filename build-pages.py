@@ -59,5 +59,14 @@ for x in clips:
     im = ImageOps.contain(ImageOps.exif_transpose(Image.open('docs/' + f)).convert('RGB'), (1200, 630), Image.LANCZOS)
     bg = Image.new('RGB', (1200, 630), 'white'); bg.paste(im, ((1200 - im.width) // 2, (630 - im.height) // 2))
     bg.save(f'docs/s/{x["id"]}.jpg', quality=86); page(f'docs/s/{x["id"]}.html', '올해의 돌벌: ' + x['name'], x['id']); made.append(x['id'])
+# 메인 주소를 그대로 붙여도 사진이 보이게 하고, 고친 파일은 바로 새로 받게 주소 뒤에 표시를 붙임
+import hashlib
+main = open('docs/index.html', encoding='utf-8').read()
+meta = [('name', 'twitter:card', 'summary_large_image')] + [(k, f'{p}:{n}', v) for k, p in (('name', 'twitter'), ('property', 'og')) for n, v in (('title', '돌벌 월드컵'), ('description', '당신의 2026 돌벌은?'), ('image', f'{URL}s/{made[0]}.jpg'))]
+main = main.replace('</title>\n', '</title>\n' + ''.join(f'<meta {k}="{n}" content="{v}">\n' for k, n, v in meta), 1)
+for f in ('style.css', 'common.js', 'app.js'):
+    assert main.count(f'"{f}"') == 1, f
+    main = main.replace(f'"{f}"', f'"{f}?v={hashlib.sha256(open("docs/" + f, "rb").read()).hexdigest()[:8]}"')
+open('docs/index.html', 'w', encoding='utf-8').write(main)
 page('docs/404.html', '돌벌 월드컵', made[0])  # 공유 페이지가 아직 없는 새 클립도 월드컵으로 넘어감
 print('공유 페이지', len(made))
