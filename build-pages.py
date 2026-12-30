@@ -70,3 +70,12 @@ for f in ('style.css', 'common.js', 'app.js'):
 open('docs/index.html', 'w', encoding='utf-8').write(main)
 page('docs/404.html', '돌벌 월드컵', made[0])  # 공유 페이지가 아직 없는 새 클립도 월드컵으로 넘어감
 print('공유 페이지', len(made))
+
+# Netlify에 올릴 폴더(netlify/). 내용은 docs/s/와 같고 사진 주소만 Netlify 주소
+NET = 'https://simibejjomann.netlify.app/'
+shutil.rmtree('netlify', ignore_errors=True); shutil.copytree('docs/s', 'netlify')
+for f in ('404', 'index'): shutil.copy('docs/404.html', f'netlify/{f}.html')
+for f in os.listdir('netlify'):
+    if f.endswith('.html'):
+        s = open('netlify/' + f, encoding='utf-8').read(); open('netlify/' + f, 'w', encoding='utf-8').write(s.replace(URL + 's/', NET))
+print('Netlify 폴더', len(os.listdir('netlify')))

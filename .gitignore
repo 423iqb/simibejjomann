@@ -10,3 +10,5 @@ trash/
 site/media/
 node_modules/
 .DS_Store
+netlify/
+netlify.zip
