@@ -4,7 +4,7 @@ const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; 
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const NAME = '돌벌'; // 첫 화면, 마지막 화면, 트위터 글에 나옴
 const LINK = 'https://claude.ai/artifact/5dudHQZCvQqYS8pWXG5hT7'; // 트위터에 공유할 때 붙는 주소
-const SHARE = ''; // 클립 썸네일이 보이는 공유용 페이지를 따로 만들면 그 주소. 비워 두면 LINK를 씀
+const SHARE = 'https://423iqb.github.io/simibejjomann/s'; // 트윗에 우승 클립 사진이 보이게 하는 페이지(build-pages.py가 docs/s/에 만듦). 비워 두면 LINK를 씀
 const REPORT = 'https://v4c-955b3.web.app/'; // 클립 제보를 받는 페이지 주소. 비워 두면 첫 화면에 제보 문구가 안 나옴
 const ASK = 'https://v4c-955b3.web.app/ask'; // 문의를 받는 페이지 주소. 비워 두면 메뉴에 안 나옴
 

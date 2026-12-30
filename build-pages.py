@@ -1,5 +1,6 @@
 # online/ 과 extra/ 로 깃허브 사이트(docs/)를 만듦. 온라인 내용을 online/ 에 받아온 뒤 다시 실행하면 됨
-import json, os, re, shutil
+import html as H, json, os, re, shutil
+from PIL import Image, ImageOps
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 URL = 'https://423iqb.github.io/simibejjomann/'
 extra = {f.rsplit('.', 1)[0]: f for f in os.listdir('extra')}
@@ -21,3 +22,42 @@ open('docs/.nojekyll', 'w').close()
 for f in used: os.link(f'extra/{f}' if f in extra.values() else f'online/media/{f}', 'docs/media/' + f)
 clips = json.loads(re.search(r'id="wc-data">(.*?)</script>', html)[1])['cups'][0]['clips']
 print('클립', len(clips), '파일', len(used), round(sum(os.path.getsize('docs/media/' + f) for f in used) / 1e6), 'MB')
+
+# 트위터에 공유할 때 우승 클립 사진이 보이는 페이지(docs/s/클립id). 누르면 바로 월드컵으로 넘어감
+os.makedirs('docs/s')
+def page(path, title, img):
+    t = H.escape(title); d = '돌벌 월드컵 하러 가기'; i = f'{URL}s/{img}.jpg'
+    open(path, 'w', encoding='utf-8').write(f'''<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{t}</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{t}">
+<meta name="twitter:description" content="{d}">
+<meta name="twitter:image" content="{i}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{t}">
+<meta property="og:description" content="{d}">
+<meta property="og:image" content="{i}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>body{{margin:0;min-height:100vh;display:grid;place-items:center;font-family:sans-serif}}a{{padding:14px 24px;border-radius:8px;background:#111;color:#fff;text-decoration:none}}</style>
+</head>
+<body>
+<a href="{URL}">{d}</a>
+<script>location.replace({json.dumps(URL)})</script>
+</body>
+</html>
+''')
+made = []
+for x in clips:
+    f = x.get('thumb') or (x['src'] if x['type'] == 'image' else '')
+    if not f: print('사진 없음:', x['name']); continue
+    im = ImageOps.contain(ImageOps.exif_transpose(Image.open('docs/' + f)).convert('RGB'), (1200, 630), Image.LANCZOS)
+    bg = Image.new('RGB', (1200, 630), 'white'); bg.paste(im, ((1200 - im.width) // 2, (630 - im.height) // 2))
+    bg.save(f'docs/s/{x["id"]}.jpg', quality=86); page(f'docs/s/{x["id"]}.html', '올해의 돌벌: ' + x['name'], x['id']); made.append(x['id'])
+page('docs/404.html', '돌벌 월드컵', made[0])  # 공유 페이지가 아직 없는 새 클립도 월드컵으로 넘어감
+print('공유 페이지', len(made))
