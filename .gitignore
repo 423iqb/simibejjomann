@@ -1,0 +1,12 @@
+# 개인정보나 이 컴퓨터에서만 쓰는 것
+admin-login.json
+edit-log.json
+phone-qr.png
+report/firestore.rules
+.firebase/
+.claude/
+.online-cache.json
+trash/
+site/media/
+node_modules/
+.DS_Store

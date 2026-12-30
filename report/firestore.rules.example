@@ -1,0 +1,27 @@
+rules_version = '2';
+// 누구나 제보를 새로 넣을 수만 있음. 보기와 지우기는 아래 계정만 됨
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function owner() { return request.auth != null && request.auth.token.email_verified == true && request.auth.token.email in ['OWNER_EMAIL']; }
+    function text(k, n) { return request.resource.data[k] is string && request.resource.data[k].size() <= n; }
+    match /reports/{id} {
+      allow read, delete: if owner();
+      allow create: if request.resource.data.keys().hasOnly(['title', 'from', 'link', 'file', 'type', 'size', 'parts', 'at'])
+        && request.resource.data.keys().hasAll(['title', 'from', 'link', 'file', 'type', 'size', 'parts', 'at'])
+        && text('title', 120) && text('from', 40) && text('link', 300) && text('file', 120) && text('type', 40)
+        && request.resource.data.title.size() > 0
+        && request.resource.data.size is int && request.resource.data.size >= 0 && request.resource.data.size <= 31457280
+        && request.resource.data.parts is int && request.resource.data.parts >= 0 && request.resource.data.parts <= 35
+        && (request.resource.data.parts > 0 || request.resource.data.link.size() > 0)
+        && request.resource.data.at == request.time;
+      match /parts/{n} {
+        function report() { return get(/databases/$(db)/documents/reports/$(id)).data; }
+        allow read, delete: if owner();
+        // 방금 넣은 제보의 파일 조각만 넣을 수 있고, 한 번 넣으면 못 바꿈
+        allow create: if n.matches('^(0|[1-9][0-9]?)$') && int(n) < report().parts
+          && request.time < report().at + duration.value(1, 'h')
+          && request.resource.data.keys().hasOnly(['d']) && request.resource.data.d is bytes && request.resource.data.d.size() <= 921600;
+      }
+    }
+  }
+}

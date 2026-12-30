@@ -1,0 +1,265 @@
+{
+ "rev": 147,
+ "cups": [
+  {
+   "id": "best-couple",
+   "title": "심 쫌 클립 월드컵",
+   "clips": [
+    {
+     "id": "clip-26",
+     "type": "video",
+     "src": "media/clip-26.mp4",
+     "name": "벌소리나 내",
+     "thumb": "media/clip-26.jpg",
+     "start": 0,
+     "end": 0,
+     "dur": 40.73
+    },
+    {
+     "id": "clip-27",
+     "type": "video",
+     "src": "media/clip-27.mp4",
+     "name": "제가 다섯 살 더 많습니다",
+     "thumb": "media/clip-27.jpg",
+     "start": 0,
+     "end": 0,
+     "dur": 19.27
+    },
+    {
+     "id": "clip-21",
+     "type": "video",
+     "src": "media/clip-21.mp4",
+     "name": "원반 던지기 훈련하나?",
+     "thumb": "media/clip-21.jpg",
+     "start": 0,
+     "end": 0,
+     "dur": 10.82
+    },
+    {
+     "id": "clip-22",
+     "type": "video",
+     "src": "media/clip-22.mp4",
+     "name": "진짜 말 안 들을 것처럼 생김",
+     "thumb": "media/clip-22.jpg",
+     "start": 0,
+     "end": 0,
+     "dur": 43.72
+    },
+    {
+     "id": "clip-23",
+     "type": "video",
+     "src": "media/clip-23.mp4",
+     "name": "저 님이랑 똑같은 거 먹을래여",
+     "thumb": "media/clip-23.jpg",
+     "start": 0,
+     "end": 0,
+     "dur": 37.55
+    },
+    {
+     "id": "clip-24",
+     "type": "video",
+     "src": "media/clip-24.mp4",
+     "name": "괜찮아요? 네",
+     "thumb": "media/clip-24.jpg",
+     "start": 0,
+     "end": 0,
+     "dur": 4.95
+    },
+    {
+     "id": "clip-25",
+     "type": "video",
+     "src": "media/clip-25.mp4",
+     "name": "당신은 지금부터 파이널 보스입니다",
+     "thumb": "media/clip-25.jpg",
+     "start": 0,
+     "end": 0,
+     "dur": 16.55
+    },
+    {
+     "id": "clip-01",
+     "type": "video",
+     "src": "media/clip-01.mp4",
+     "name": "ㅍ_ㅍ >⩊<",
+     "thumb": "media/umy8s3gif2pu2.jpg",
+     "crop": {
+      "x": 0.0389,
+      "y": 0.0187,
+      "w": 0.9221,
+      "h": 0.9495,
+      "a": 1.7778
+     },
+     "full": "media/clip-01.jpg",
+     "start": 0,
+     "end": 0,
+     "dur": 1.83
+    },
+    {
+     "id": "clip-02",
+     "type": "video",
+     "src": "media/clip-02.mp4",
+     "name": "군필과 미필",
+     "thumb": "media/umy8sauz2mo4m.jpg",
+     "crop": {
+      "x": 0,
+      "y": 0.0492,
+      "w": 1,
+      "h": 0.9016,
+      "a": 1.7778
+     },
+     "full": "media/umy8sauynv9o2.jpg",
+     "start": 0,
+     "end": 0,
+     "dur": 10.33
+    },
+    {
+     "id": "clip-03",
+     "type": "video",
+     "src": "media/clip-03.mp4",
+     "name": "지금 아니면 언제 해애",
+     "thumb": "media/umy8sbttgv6w5.jpg",
+     "crop": {
+      "x": 0,
+      "y": 0.0492,
+      "w": 1,
+      "h": 0.9016,
+      "a": 1.7778
+     },
+     "full": "media/umy8sbtt00qkz.jpg",
+     "start": 0,
+     "end": 0,
+     "dur": 12.62
+    },
+    {
+     "id": "clip-04",
+     "type": "video",
+     "src": "media/clip-04.mp4",
+     "name": "카메라 꺼",
+     "thumb": "media/umy8sc1s35tv5.jpg",
+     "crop": {
+      "x": 0.0226,
+      "y": 0.0203,
+      "w": 0.9547,
+      "h": 0.9797,
+      "a": 1.7778
+     },
+     "full": "media/clip-04.jpg",
+     "start": 0,
+     "end": 0,
+     "dur": 4.17
+    },
+    {
+     "id": "clip-05",
+     "type": "video",
+     "src": "media/clip-05.mp4",
+     "name": "변탠가봐",
+     "thumb": "media/clip-05.jpg",
+     "start": 0,
+     "end": 0,
+     "dur": 12.22
+    },
+    {
+     "id": "clip-06",
+     "type": "video",
+     "src": "media/clip-06.mp4",
+     "name": "가마쿠라 데이트",
+     "thumb": "media/clip-06.jpg",
+     "start": 0,
+     "end": 26.85,
+     "dur": 27.62
+    },
+    {
+     "id": "clip-07",
+     "type": "video",
+     "src": "media/clip-07.mp4",
+     "name": "형 뭐해요?",
+     "thumb": "media/umy8sdow5s9u4.jpg",
+     "start": 0,
+     "end": 0,
+     "dur": 166.62
+    },
+    {
+     "id": "clip-08",
+     "type": "video",
+     "src": "media/clip-08.mp4",
+     "name": "제가 임의로 정한 벌칙해야 해야... 해야 된다...요",
+     "thumb": "media/umy8sftmeghbm.jpg",
+     "start": 8.8,
+     "end": 0,
+     "dur": 27.45
+    },
+    {
+     "id": "clip-09",
+     "type": "video",
+     "src": "media/clip-09.mp4",
+     "name": "갑의 관계인데 말 좀 놔도 되나...",
+     "thumb": "media/umy8shdqsp9wk.jpg",
+     "start": 0,
+     "end": 12.4,
+     "dur": 15.83
+    },
+    {
+     "id": "clip-11",
+     "type": "video",
+     "src": "media/clip-11.mp4",
+     "name": "결정 안 하면 저 진짜 갑니다",
+     "thumb": "media/umy8shudmhw2j.jpg",
+     "start": 0,
+     "end": 0,
+     "dur": 44.05
+    },
+    {
+     "id": "clip-12",
+     "type": "video",
+     "src": "media/clip-12.mp4",
+     "name": "왕벌의 비행",
+     "thumb": "media/clip-12.jpg",
+     "start": 0,
+     "end": 0,
+     "dur": 64.73
+    },
+    {
+     "id": "clip-13",
+     "type": "video",
+     "src": "media/clip-13.mp4",
+     "name": "가둬놓고 때림",
+     "thumb": "media/umy8siri1frgh.jpg",
+     "start": 37.4,
+     "end": 59.7,
+     "dur": 62.57
+    },
+    {
+     "id": "clip-14",
+     "type": "video",
+     "src": "media/clip-14.mp4",
+     "name": "시미베가 준비한 생일 폭죽",
+     "thumb": "media/umy8skf6y2et3.jpg",
+     "start": 0.8,
+     "end": 8.9,
+     "dur": 14.83
+    },
+    {
+     "id": "clip-16",
+     "type": "video",
+     "src": "media/clip-16.mp4",
+     "name": "님이 해주세요 멈춰",
+     "thumb": "media/umy8sl7q1o2zb.jpg",
+     "start": 0,
+     "end": 0,
+     "dur": 41.52
+    },
+    {
+     "id": "waiting",
+     "type": "image",
+     "src": "media/waiting.jpg",
+     "name": "손 잡은 날"
+    },
+    {
+     "id": "drive",
+     "type": "image",
+     "src": "media/drive.jpg",
+     "name": "첫 드라이브"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>클립 제보</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>클립 제보</h1>
+  <form>
+    <label><span>클립 제목이나 설명</span><input name="title" maxlength="120" required></label>
+    <label class="pick"><input type="file" accept="video/mp4,video/quicktime,video/webm,.mov,.m4v,image/jpeg,image/png,image/webp,image/gif"><b>영상이나 사진 선택</b><span>파일 하나, 30MB까지</span></label>
+    <label><span>영상 링크 (파일이 없을 때)</span><input name="link" inputmode="url" maxlength="300" placeholder="유튜브 링크와 나오는 시간"></label>
+    <label><span>닉네임 (안 적어도 돼요)</span><input name="from" maxlength="40" autocomplete="off"></label>
+    <progress max="1" value="0" aria-label="올리는 중" hidden></progress>
+    <p class="bad" role="alert"></p>
+    <button class="main">제보하기</button>
+  </form>
+  <section id="done" tabindex="-1" hidden><p class="hint">추후에 한 번에 업데이트 될 수 있어요 감사합니다 ㅎㅎ</p><div class="row"><button id="more">하나 더 제보하기</button></div></section>
+</main>
+<script type="module" src="send.js"></script>
+</body>
+</html>
