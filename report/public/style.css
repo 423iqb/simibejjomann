@@ -43,3 +43,9 @@ textarea{display:block;width:100%;padding:12px;border:1px solid #d9d9d9;border-r
 textarea:focus{border-color:var(--ink);outline:0}
 .text{white-space:pre-wrap}
 .hint:empty{display:none}
+/* 화면 맨 아래 가운데의 돌아가기 */
+body:has(footer){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body:has(footer) main{width:100%;margin:0 auto}
+footer{margin-top:auto;padding:0 20px 16px;text-align:center}
+footer a{display:inline-grid;place-items:center;min-height:44px;padding:0 16px;color:var(--soft);font-size:13px;text-underline-offset:3px}
+footer a:hover{color:var(--ink)}
