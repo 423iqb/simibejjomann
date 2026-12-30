@@ -189,7 +189,22 @@ function finish(c, size, w) {
   $('#again').onclick = () => play(c, size); $('#home').onclick = home;
 }
 
-const showSite = d => { cups = d.cups.filter(c => c.clips.length > 1); home(); if (location.hash === '#login') { history.replaceState(null, '', '/'); openSettings(() => players); } };
+// 들어오면 뜨는 안내 팝업. 내용을 바꿀 때 id도 바꾸면 '다시 보지 않기'를 누른 사람에게도 다시 보임
+const NEWS = {
+  id: '2026-12-31', title: '업데이트 내용',
+  list: ['출처 링크 기재', '추가 클립 제보 페이지', '써방', '문의함 추가'],
+  text: `<a target="_blank" rel="noopener" href="${ASK}">문의함</a>에 출처가 남겨지지 않은 클립 출처 남겨주시면 올려드릴게요!<br>그 이외에 문의들은 남겨주시면 답변 드리겠습니다`,
+};
+let told = false;
+function news() {
+  if (told || location.hash === '#admin' || load('news') === NEWS.id || document.querySelector('dialog')) return; told = true;
+  const d = document.createElement('dialog'); d.className = 'news'; d.setAttribute('aria-labelledby', 'news');
+  d.innerHTML = `<h2 id="news">${NEWS.title}</h2><ul>${NEWS.list.map(x => `<li>${x}</li>`).join('')}</ul><p>${NEWS.text}</p><div class="row"><button class="main" data-close autofocus>닫기</button><button class="quiet" data-never>다시 보지 않기</button></div>`;
+  $('[data-close]', d).onclick = () => d.close(); $('[data-never]', d).onclick = () => { save('news', NEWS.id); d.close(); };
+  d.onclick = e => { if (e.target === d) d.close(); }; d.onclose = () => d.remove();
+  document.body.append(d); d.showModal();
+}
+const showSite = d => { cups = d.cups.filter(c => c.clips.length > 1); home(); news(); if (location.hash === '#login') { history.replaceState(null, '', '/'); openSettings(() => players); } };
 const inPage = document.getElementById('wc-data'); // 온라인에서는 내용이 페이지 안에 들어 있음
 (inPage ? Promise.resolve(JSON.parse(inPage.textContent)) : fetch('data.json', { cache: 'no-cache' }).then(r => r.json())).then(showSite)
   .catch(() => { app.innerHTML = '<section class="wrap page"><h1>월드컵을 불러오지 못했어요. 새로고침해 주세요.</h1></section>'; });
